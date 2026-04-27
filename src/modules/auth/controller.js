@@ -1,0 +1,14 @@
+const service = require("./service");
+const { asyncHandler } = require("../../utils/asyncHandler");
+
+const register = asyncHandler(async (req, res) => {
+  const user = await service.register(req.body);
+  res.status(201).json({ success: true, data: user });
+});
+
+const login = asyncHandler(async (req, res) => {
+  const result = await service.login(req.body);
+  res.status(200).json({ success: true, data: result });
+});
+
+module.exports = { register, login };
