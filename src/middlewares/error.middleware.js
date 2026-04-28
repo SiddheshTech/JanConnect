@@ -7,9 +7,11 @@ function notFoundHandler(req, _res, next) {
 function errorHandler(err, _req, res, _next) {
   const statusCode = err.statusCode || 500;
   logger.error(err.message || "Unhandled error", { stack: err.stack });
+  const isProd = (process.env.NODE_ENV || "development") === "production";
   res.status(statusCode).json({
     success: false,
-    message: err.message || "Internal server error"
+    message: err.message || "Internal server error",
+    ...(isProd ? {} : err.details ? { details: err.details } : {})
   });
 }
 

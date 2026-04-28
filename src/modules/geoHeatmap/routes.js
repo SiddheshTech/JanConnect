@@ -1,13 +1,44 @@
 const express = require("express");
 const { addPoint, getHeatmapData, getHotspots, getAreaSummary } = require("./controller");
-const { authenticate } = require("../../middlewares/auth.middleware");
+const { authenticate, attachUser, authorize } = require("../../middlewares/auth.middleware");
+const { ROLES } = require("../../constants/roles");
 
 const router = express.Router();
 
-router.get("/", authenticate, getHeatmapData);
-router.get("/heatmap", authenticate, getHeatmapData);
-router.get("/hotspots", authenticate, getHotspots);
-router.get("/area-summary/:location", authenticate, getAreaSummary);
-router.post("/", authenticate, addPoint);
+router.get(
+  "/",
+  authenticate,
+  attachUser(),
+  authorize([ROLES.SUPER_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR, ROLES.VERIFIER, ROLES.VOLUNTEER]),
+  getHeatmapData
+);
+router.get(
+  "/heatmap",
+  authenticate,
+  attachUser(),
+  authorize([ROLES.SUPER_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR, ROLES.VERIFIER, ROLES.VOLUNTEER]),
+  getHeatmapData
+);
+router.get(
+  "/hotspots",
+  authenticate,
+  attachUser(),
+  authorize([ROLES.SUPER_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR, ROLES.VERIFIER]),
+  getHotspots
+);
+router.get(
+  "/area-summary/:location",
+  authenticate,
+  attachUser(),
+  authorize([ROLES.SUPER_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR, ROLES.VERIFIER]),
+  getAreaSummary
+);
+router.post(
+  "/",
+  authenticate,
+  attachUser(),
+  authorize([ROLES.SUPER_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR]),
+  addPoint
+);
 
 module.exports = router;

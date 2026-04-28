@@ -1,6 +1,9 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../../config/database");
 
+const isSqlite = sequelize.getDialect() === "sqlite";
+const stringArrayType = isSqlite ? DataTypes.JSON : DataTypes.ARRAY(DataTypes.STRING);
+
 const Task =
   sequelize.models.Task ||
   sequelize.define(
@@ -11,7 +14,7 @@ const Task =
       title: { type: DataTypes.STRING, allowNull: false },
       description: { type: DataTypes.TEXT },
       assignedTo: { type: DataTypes.UUID },
-      requiredSkills: { type: DataTypes.ARRAY(DataTypes.STRING), defaultValue: [] },
+      requiredSkills: { type: stringArrayType, defaultValue: [] },
       requiredLanguage: { type: DataTypes.STRING },
       locationLat: { type: DataTypes.FLOAT },
       locationLng: { type: DataTypes.FLOAT },

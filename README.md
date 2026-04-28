@@ -92,6 +92,12 @@ src/
 1. Copy `.env.example` to `.env` and update credentials.
 2. Install dependencies:
    - `npm install`
+3. (Optional) Run without Postgres using SQLite:
+   - Set `DB_DIALECT=sqlite` in `.env`
+   - (Optional) set `DB_STORAGE=janconnect.sqlite`
+   - Seed sample data: `npm run seed`
+   - Seeded login:
+     - `superadmin@janconnect.local` / `Password@123`
 3. Start development server:
    - `npm run dev`
 4. API base URL:
